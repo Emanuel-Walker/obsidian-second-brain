@@ -274,4 +274,4 @@ See [`../security/04-pii-rules.md`](../security/04-pii-rules.md) and [`../securi
 
 <!-- obsidian-second-brain by Emanuel Walker - github.com/Emanuel-Walker/cyber-portfolio/tree/main/06-obsidian-second-brain -->
 
-_Part of the obsidian-second-brain template. [Fork on GitHub](https://github.com/Emanuel-Walker/cyber-portfolio/tree/main/06-obsidian-second-brain). Credit appreciated, not required._
+_Part of the obsidian-second-brain template. All rights reserved, view only. See [LICENSE](https://github.com/Emanuel-Walker/obsidian-second-brain/blob/main/LICENSE)._
