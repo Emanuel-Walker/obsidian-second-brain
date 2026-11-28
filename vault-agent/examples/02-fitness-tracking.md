@@ -87,4 +87,4 @@ The agent is not a coach. It is a mirror. Pattern surfacing. You decide what to 
 
 <!-- Source: github.com/Emanuel-Walker/obsidian-second-brain -->
 ---
-_Part of the obsidian-second-brain template. [Fork on GitHub](https://github.com/Emanuel-Walker/obsidian-second-brain). Credit appreciated, not required._
+_Part of the obsidian-second-brain template. All rights reserved, view only. See [LICENSE](https://github.com/Emanuel-Walker/obsidian-second-brain/blob/main/LICENSE)._

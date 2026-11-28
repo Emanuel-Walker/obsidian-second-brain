@@ -87,4 +87,4 @@ All of them do the job. The best one is the one you will actually use. Pick, set
 
 <!-- Source: github.com/Emanuel-Walker/obsidian-second-brain -->
 ---
-_Part of the obsidian-second-brain template. [Fork on GitHub](https://github.com/Emanuel-Walker/obsidian-second-brain). Credit appreciated, not required._
+_Part of the obsidian-second-brain template. All rights reserved, view only. See [LICENSE](https://github.com/Emanuel-Walker/obsidian-second-brain/blob/main/LICENSE)._

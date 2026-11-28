@@ -1,5 +1,7 @@
 # Obsidian Second Brain
 
+> **All rights reserved, view only.** This repository is public so you can read it. Nothing here is licensed for copying, reuse, or redistribution. Any clone, download, or install steps describe how Manny runs it, and they do not grant you rights. See [LICENSE](https://github.com/Emanuel-Walker/obsidian-second-brain/blob/main/LICENSE).
+
 Build a local Markdown knowledge system from **zero**.
 
 This README is the whole beginner course. You do not need Git, and you do not need to hunt through another "start here" file.
@@ -46,7 +48,7 @@ You do **not** need Git.
 
 You do **not** need to clone this repository.
 
-The repository is a reference library and optional accelerator.
+The repository is a reference library for personal viewing only. It is not licensed for copying or reuse.
 
 ---
 
@@ -1087,9 +1089,7 @@ Choose:
 Code -> Download ZIP
 ```
 
-Extract it.
-
-Copy only the files you want.
+Extract it for personal reading only. No rights to copy or reuse the files are granted.
 
 ## Developer method
 
@@ -1314,3 +1314,9 @@ Better still: replace that with what **you** actually changed, automated, or mea
 - a graph with more nodes means the system is better
 
 Keep the memory inspectable. Keep permissions explicit. Keep the system small enough to use.
+
+## License
+
+All rights reserved, view only. See [LICENSE](LICENSE).
+
+Earlier versions released under the MIT license remain under that license.
