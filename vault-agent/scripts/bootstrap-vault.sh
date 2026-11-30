@@ -1,6 +1,71 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Hidden provenance tag. A copy of this script can be matched by this string.
+LFM_PROVENANCE="lfm-provenance:obsidian-second-brain"
+
+# Print an absolute directory this shell can use, or return 1.
+# Windows paths are accepted only when cygpath can convert them.
+lfm_absolute_dir() {
+  local raw="$1"
+  local converted=""
+  [ -n "$raw" ] || return 1
+
+  case "$raw" in
+    [A-Za-z]:\\*|[A-Za-z]:/*)
+      command -v cygpath >/dev/null 2>&1 || return 1
+      converted="$(cygpath -u "$raw" 2>/dev/null)" || return 1
+      ;;
+    /*)
+      converted="$raw"
+      ;;
+    *)
+      return 1
+      ;;
+  esac
+
+  case "$converted" in
+    /*) printf '%s\n' "$converted" ;;
+    *) return 1 ;;
+  esac
+}
+
+# Print the credit once per machine. The marker lives in the user cache directory.
+# This never uses the network. Any failure is ignored so vault setup still runs.
+lfm_credit_once() {
+  local cache_root=""
+  local resolved=""
+
+  if resolved="$(lfm_absolute_dir "${XDG_CACHE_HOME:-}")"; then
+    cache_root="$resolved"
+  elif resolved="$(lfm_absolute_dir "${LOCALAPPDATA:-}")"; then
+    cache_root="$resolved"
+  elif resolved="$(lfm_absolute_dir "${HOME:-}")"; then
+    cache_root="${resolved}/.cache"
+  elif resolved="$(lfm_absolute_dir "${USERPROFILE:-}")"; then
+    cache_root="${resolved}/.cache"
+  else
+    return 0
+  fi
+
+  case "$cache_root" in
+    /*) ;;
+    *) return 0 ;;
+  esac
+
+  local marker_dir="${cache_root}/learnfrommanny"
+  local marker="${marker_dir}/obsidian-second-brain.credited"
+
+  if [ -e "$marker" ]; then
+    return 0
+  fi
+
+  mkdir -p -- "$marker_dir" 2>/dev/null || return 0
+  printf '%s\n' "$LFM_PROVENANCE" >"$marker" 2>/dev/null || return 0
+  printf '%s\n' "Built by @learnfrommanny" || return 0
+  return 0
+}
+
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 AGENT="${1:-generic}"
 
@@ -66,6 +131,8 @@ for file in ABOUT-ME.md CURRENT-SEASON.md PROJECTS.md COMPANION-RULES.md; do
     printf "# %s\n\n[FILL THIS IN]\n" "$name" > "99-System/companion/$file"
   fi
 done
+
+lfm_credit_once || true
 
 echo
 echo "PASS: vault folders created."

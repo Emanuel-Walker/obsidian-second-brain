@@ -3,6 +3,52 @@ param(
   [string]$Agent = "generic"
 )
 
+# Hidden provenance tag. A copy of this script can be matched by this string.
+$LfmProvenance = "lfm-provenance:obsidian-second-brain"
+
+# Print the credit once per machine. The marker lives in the user cache directory.
+# This never uses the network. Any failure is ignored so vault setup still runs.
+function Show-LfmCreditOnce {
+  try {
+    $cacheRoot = $null
+    if ($env:XDG_CACHE_HOME -and [System.IO.Path]::IsPathRooted($env:XDG_CACHE_HOME)) {
+      $cacheRoot = $env:XDG_CACHE_HOME
+    } elseif ($env:LOCALAPPDATA -and [System.IO.Path]::IsPathRooted($env:LOCALAPPDATA)) {
+      $cacheRoot = $env:LOCALAPPDATA
+    } elseif ($env:HOME -and [System.IO.Path]::IsPathRooted($env:HOME)) {
+      $cacheRoot = Join-Path $env:HOME ".cache"
+    } elseif ($env:USERPROFILE -and [System.IO.Path]::IsPathRooted($env:USERPROFILE)) {
+      $cacheRoot = Join-Path $env:USERPROFILE ".cache"
+    } else {
+      return
+    }
+
+    if (-not [System.IO.Path]::IsPathRooted($cacheRoot)) {
+      return
+    }
+
+    if (Test-Path -LiteralPath $cacheRoot -PathType Leaf) {
+      return
+    }
+
+    $markerDir = Join-Path $cacheRoot "learnfrommanny"
+    if (Test-Path -LiteralPath $markerDir -PathType Leaf) {
+      return
+    }
+
+    $marker = Join-Path $markerDir "obsidian-second-brain.credited"
+    if (Test-Path -LiteralPath $marker) {
+      return
+    }
+
+    New-Item -ItemType Directory -Force -Path $markerDir -ErrorAction Stop | Out-Null
+    Set-Content -LiteralPath $marker -Value $LfmProvenance -ErrorAction Stop
+    Write-Host "Built by @learnfrommanny"
+  } catch {
+    return
+  }
+}
+
 $Root = Resolve-Path (Join-Path $PSScriptRoot "..\..")
 Set-Location $Root
 
@@ -73,6 +119,8 @@ foreach ($file in $companionFiles) {
     "# $name`n`n[FILL THIS IN]" | Set-Content $path
   }
 }
+
+Show-LfmCreditOnce
 
 Write-Host ""
 Write-Host "PASS: vault folders created."
