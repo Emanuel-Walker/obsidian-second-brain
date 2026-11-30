@@ -1,5 +1,7 @@
 # Obsidian Second Brain
 
+[![Built by @learnfrommanny](https://img.shields.io/badge/Built%20by-%40learnfrommanny-111111)](https://github.com/Emanuel-Walker)
+
 > **All rights reserved, view only.** This repository is public so you can read it. Nothing here is licensed for copying, reuse, or redistribution. Any clone, download, or install steps describe how Manny runs it, and they do not grant you rights. See [LICENSE](https://github.com/Emanuel-Walker/obsidian-second-brain/blob/main/LICENSE).
 
 Build a local Markdown knowledge system from **zero**.
@@ -1283,6 +1285,7 @@ Send durable information back as a Vault Capture for the Vault Agent to review.
 ```text
 obsidian-second-brain/
 ├── README.md
+├── NOTICE
 ├── vault-agent/
 ├── companion-agent/
 ├── images/
@@ -1318,5 +1321,7 @@ Keep the memory inspectable. Keep permissions explicit. Keep the system small en
 ## License
 
 All rights reserved, view only. See [LICENSE](LICENSE).
+
+Copies, forks and derivatives must keep [NOTICE](NOTICE) and credit [@learnfrommanny](https://github.com/Emanuel-Walker).
 
 Earlier versions released under the MIT license remain under that license.
