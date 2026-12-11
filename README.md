@@ -37,10 +37,16 @@ Read https://github.com/Emanuel-Walker/obsidian-second-brain/blob/main/AGENT_SET
 
 What happens next:
 
-- The agent reads the setup file and asks you five short questions, one at a time.
+- The agent reads the setup file and asks you up to eight short questions, one at a time.
 - It shows you its plan before it creates anything.
 - It builds your folders, your about me note, and your first project note from your answers.
 - It never deletes or moves your files without asking you first.
+
+### Full copy and paste setup prompt
+
+Your AI cannot open links? Use this one instead.
+Open [SETUP-PROMPT.md](SETUP-PROMPT.md), copy everything in the box, and paste it into Claude, ChatGPT, Cursor, or Claude Code.
+It asks you up to eight short questions, one at a time, then builds your vault from your answers.
 
 No AI agent? No problem. The [manual setup](#manual-setup-no-agent) below takes about 20 minutes.
 
@@ -60,7 +66,7 @@ This is a folder of plain markdown files that Obsidian opens as a vault.
 
 - 🧠 **A brain that is yours.** No subscription, no lock-in. Close Obsidian and your files are still right there.
 - 📥 **One Inbox for everything.** If you do not know where a thought belongs, it belongs in the Inbox. Sorting comes later.
-- 🤖 **Agent setup in one line.** Paste one line and answer five questions. The agent builds the rest.
+- 🤖 **Agent setup in one line.** Paste one prompt and answer a few short questions. The agent builds the rest.
 - 📅 **Daily notes, if you want them.** One note per day, pointed at the right folder.
 - 🧩 **Templates that work.** The Templates folder is wired up, not decoration.
 - 🔒 **Secrets stay out.** Clear rules keep passwords and bank details out of the vault.

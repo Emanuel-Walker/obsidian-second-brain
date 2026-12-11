@@ -20,18 +20,23 @@ The person is probably not technical. Explain each step in one short sentence as
 
 ## Step 1. Ask the starter questions
 
-Ask these five questions one at a time. Wait for each answer before asking the next one.
+Ask these questions one at a time. Wait for each answer before asking the next one.
 Keep the person's own words. You will use them in Step 3.
+Question 7 tells you whether you can write files. If they say no, follow the last section of this file.
 
-1. What is your name, and what should I call you?
-2. What is this second brain mainly for? Work, school, faith, family, or a mix is fine.
-3. What are your top projects right now? One to three is plenty.
-4. Do you want a daily note each day? Yes or no.
-5. How do you like to capture thoughts? Typing them, voice notes, your phone, or paper first?
+1. What should I call you?
+2. What do you want this second brain to help you do? For example remember things, finish projects, study, or plan your week.
+3. What do you want to track? For example projects, ideas, books, people, habits, faith notes, or school.
+4. What are your top one to three projects right now?
+5. Do your thoughts move fast or jump around, for example ADHD? If yes, I will keep the setup extra small and simple.
+6. Do you want one daily note each day? Yes or no.
+7. Which tools do you use? Which AI app is this, and can it read and write files on your computer?
+8. Where should the vault live? If you already downloaded the template, tell me the folder name and where it is, for example Documents. Do not paste anything private.
 
 ## Step 2. Create the folders
 
 Create these folders in the vault root. Skip any that already exist.
+If the person said yes to question 5, do not add any folders beyond this list.
 
 - 00-Inbox
 - 01-Daily-Notes
@@ -56,6 +61,42 @@ mkdir -p "00-Inbox" "01-Daily-Notes" "02-People" "03-Projects" "04-Areas" "05-Re
 # Windows PowerShell: make the same folders, one list
 "00-Inbox","01-Daily-Notes","02-People","03-Projects","04-Areas","05-Resources","06-Archive","07-Attachments","99-System/templates","99-System/companion" | ForEach-Object { New-Item -ItemType Directory -Force -Path $_ }
 ```
+
+## Step 2b. Copy the starter templates
+
+The Templates setting points at 99-System/templates. That folder starts empty. The starter templates live in vault-agent/templates. Copy the ones below into 99-System/templates.
+
+Always copy these two files:
+
+- daily-note.md
+- brain-dump.md
+
+Also copy a template when it matches what the person wants to track in question 3:
+
+- book-notes.md for books
+- idea-incubator.md for ideas
+- meeting-note.md for meetings
+- person-note.md for people
+- project-kickoff.md for projects
+- weekly-review.md for a weekly plan
+
+Do not copy AGENTS.md.template, CLAUDE.md.template, or CODEX.md.template into 99-System/templates. Those files are rules for the vault root. Step 3 uses them.
+
+If the person said yes to question 5, copy only daily-note.md and brain-dump.md.
+
+Skip a file that is already there. Do not overwrite it.
+
+```bash
+# Mac or Linux: copy the two templates everyone gets
+cp vault-agent/templates/daily-note.md vault-agent/templates/brain-dump.md 99-System/templates/
+```
+
+```powershell
+# Windows PowerShell: copy the same two templates
+Copy-Item vault-agent/templates/daily-note.md, vault-agent/templates/brain-dump.md -Destination 99-System/templates/
+```
+
+Copy any matching templates the same way. If you cannot copy files, give each template as a text block and name the folder 99-System/templates and the file name, one at a time.
 
 ## Step 3. Create the starter files
 
@@ -85,23 +126,22 @@ You organize, connect, summarize, and draft notes when I ask.
 
 ### 99-System/companion/ABOUT-ME.md
 
-Use the answers to questions 1, 2, and 5.
+Use the answers to questions 1, 2, 3, and 5. Leave a line blank when that answer is missing. Do not invent a name or a goal.
 
 ```markdown
 # About Me
 
-- Name:
 - Call me:
-- This brain is mainly for:
-- I capture thoughts by:
-- Time zone:
+- This brain is for:
+- I want to track:
+- How I like to work:
 ```
 
-Leave the time zone blank unless the person told you. Do not guess it.
+If they said yes to question 5, write that they want the setup kept small. If they said no, write that a normal setup is fine.
 
 ### 99-System/companion/PROJECTS.md
 
-Use the answer to question 3. One row per project.
+Use the answer to question 4. One row per project and one next action. Leave the next action blank if they did not give one.
 
 ```markdown
 # Active Projects
@@ -127,6 +167,10 @@ Setup done by my agent on day one.
 - Open Obsidian tomorrow and add one more
 ```
 
+### One note for each named project
+
+If the person named projects in question 4, create one note in 03-Projects for each project. Title the note with their words. Put the goal in their words. Leave the next action blank if they did not give one.
+
 ## Step 4. Match the app settings to the answers
 
 Tell the person to check these in Obsidian under Settings. Walk them through one at a time if they want help.
@@ -136,7 +180,7 @@ Tell the person to check these in Obsidian under Settings. Walk them through one
 - Daily notes: folder set to 01-Daily-Notes
 - Templates: folder set to 99-System/templates
 
-If the person answered no to daily notes in question 4, tell them they can leave the Daily notes plugin off. The folder can stay. It does no harm.
+If the person answered no to daily notes in question 6, tell them they can leave the Daily notes plugin off. The folder can stay. It does no harm.
 
 ## Step 5. First note and wrap up
 
@@ -150,7 +194,8 @@ If the person answered no to daily notes in question 4, tell them they can leave
 Some chat AIs can read this file but cannot touch the person's computer.
 In that case:
 
-- Still ask the five questions.
+- Still ask the questions.
 - Write each file as a text block the person can save into the right folder.
+- Include the templates from Step 2b.
 - Name the exact folder and file name for each block, one at a time.
 - Keep the same ground rules.
