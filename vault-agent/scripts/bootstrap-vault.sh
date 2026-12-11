@@ -80,17 +80,17 @@ mkdir -p \
   05-Resources \
   06-Archive \
   07-Attachments \
-  08-AI-History \
-  09-Dreams \
-  10-Study \
-  99-MOC \
   99-System/templates \
   99-System/skills \
-  99-System/companion \
-  Legacy
+  99-System/companion
 
-if [ -d templates ]; then
-  cp -R templates/. 99-System/templates/
+# Copy note templates only. Charter files (*.template) stay in vault-agent/templates.
+copied=0
+if [ -d vault-agent/templates ]; then
+  while IFS= read -r -d '' src; do
+    cp -f -- "$src" 99-System/templates/
+    copied=1
+  done < <(find vault-agent/templates -maxdepth 1 -type f -name '*.md' -print0)
 fi
 
 case "$AGENT" in
@@ -136,11 +136,19 @@ lfm_credit_once || true
 
 echo
 echo "PASS: vault folders created."
-echo "PASS: templates copied to 99-System/templates/."
+if [ "$copied" -eq 1 ]; then
+  echo "PASS: templates copied to 99-System/templates/."
+else
+  echo "FAIL: templates were not copied. Expected note templates in vault-agent/templates."
+fi
 echo "PASS: companion context folder created."
 echo "PASS: Vault Agent charter ready at $CHARTER."
 echo
 echo "NEXT:"
 echo "1. Open $CHARTER."
 echo "2. Fill any placeholders you want to customize."
-echo "3. Open start-here/README.md and continue at the Vault Agent validation step."
+echo "3. Open README.md for setup. The Vault Agent validation step is in vault-agent/README.md."
+
+if [ "$copied" -ne 1 ]; then
+  exit 1
+fi

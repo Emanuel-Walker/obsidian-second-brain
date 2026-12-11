@@ -61,22 +61,24 @@ $folders = @(
   "05-Resources",
   "06-Archive",
   "07-Attachments",
-  "08-AI-History",
-  "09-Dreams",
-  "10-Study",
-  "99-MOC",
   "99-System/templates",
   "99-System/skills",
-  "99-System/companion",
-  "Legacy"
+  "99-System/companion"
 )
 
 foreach ($folder in $folders) {
   New-Item -ItemType Directory -Force -Path $folder | Out-Null
 }
 
-if (Test-Path "templates") {
-  Copy-Item -Recurse -Force "templates/*" "99-System/templates/"
+# Copy note templates only. Charter files (*.template) stay in vault-agent/templates.
+$copied = $false
+$templateSrc = "vault-agent/templates"
+if (Test-Path -LiteralPath $templateSrc -PathType Container) {
+  $noteTemplates = @(Get-ChildItem -LiteralPath $templateSrc -Filter "*.md" -File)
+  foreach ($item in $noteTemplates) {
+    Copy-Item -LiteralPath $item.FullName -Destination "99-System/templates" -Force
+    $copied = $true
+  }
 }
 
 switch ($Agent) {
@@ -124,11 +126,19 @@ Show-LfmCreditOnce
 
 Write-Host ""
 Write-Host "PASS: vault folders created."
-Write-Host "PASS: templates copied to 99-System/templates/."
+if ($copied) {
+  Write-Host "PASS: templates copied to 99-System/templates/."
+} else {
+  Write-Host "FAIL: templates were not copied. Expected note templates in vault-agent/templates."
+}
 Write-Host "PASS: companion context folder created."
 Write-Host "PASS: Vault Agent charter ready at $Charter."
 Write-Host ""
 Write-Host "NEXT:"
 Write-Host "1. Open $Charter."
 Write-Host "2. Fill any placeholders you want to customize."
-Write-Host "3. Open start-here/README.md and continue at the Vault Agent validation step."
+Write-Host "3. Open README.md for setup. The Vault Agent validation step is in vault-agent/README.md."
+
+if (-not $copied) {
+  exit 1
+}
