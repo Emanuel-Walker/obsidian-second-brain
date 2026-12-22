@@ -69,6 +69,26 @@ This is a folder of plain markdown files that Obsidian opens as a vault.
 
 <img src="images/finished-vault.svg" alt="The finished vault layout" width="760">
 
+## Quick setup from the extracted folder
+
+Install Obsidian and extract the ZIP into a new folder. Open a terminal in the folder that contains this README. Review the script for your system and run one command.
+
+**macOS or Linux**
+
+```bash
+bash ./vault-agent/scripts/bootstrap-vault.sh generic
+```
+
+**Windows PowerShell**
+
+```powershell
+.\vault-agent\scripts\bootstrap-vault.ps1 -Agent generic
+```
+
+The script sets up eight note templates, companion notes and a starter agent guide. You can run it again to restore missing files. It keeps your existing edits. Use `claude` in place of `generic` for a Claude guide.
+
+In Obsidian, choose **Open folder as vault** and select this folder. Continue with [Step 3](#step-3-set-six-things-inside-obsidian). If scripts are disabled on your computer, follow the manual steps below.
+
 ## Manual setup (no agent)
 
 You need about 20 minutes and a Mac or Windows computer. You do not need to know how to code. You do not need Git.
@@ -96,7 +116,7 @@ This download is a normal folder. Obsidian calls a folder of notes a vault. You 
 - [ ] In Obsidian, choose **Open folder as vault**
 - [ ] Find the obsidian-second-brain folder you downloaded and unzipped
 - [ ] Select the whole folder, not a file inside it
-- [ ] If Obsidian asks if you trust the author, choose **Trust author and enable plugins**
+- [ ] Keep community plugins disabled. These steps use core plugins.
 
 Done when: you see the folder names on the left side of Obsidian, such as 00-Inbox and 01-Daily-Notes. They ship inside the download, ready on day one.
 
@@ -128,6 +148,7 @@ These settings connect the app to the folders. Do them in this order.
 
 - [ ] In **Core plugins**, turn on **Templates**
 - [ ] Go back to **Settings**, then **Templates**
+- [ ] If you skipped the script, copy the eight files ending in `.md` from `vault-agent/templates` to `99-System/templates`. Skip existing files and leave the `.template` files in place.
 - [ ] Set **Template folder location** to `99-System/templates`
 
 **5. Turn on the quick switcher**
