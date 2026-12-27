@@ -492,6 +492,6 @@ Read your vault rule file. Pick the three rules most likely to be ambiguous or c
 
 ---
 
-<!-- obsidian-second-brain by Emanuel Walker - github.com/Emanuel-Walker/cyber-portfolio/tree/main/06-obsidian-second-brain -->
+<!-- obsidian-second-brain by Emanuel Walker - github.com/Emanuel-Walker/obsidian-second-brain -->
 
 _Template by Emanuel Walker. [github.com/Emanuel-Walker](https://github.com/Emanuel-Walker). All rights reserved, view only._

@@ -268,10 +268,10 @@ Before you drop them into any folder that syncs anywhere:
 - If you plan to publish or share your vault structure, add `08-AI-History/` to your `.gitignore` or your sync tool's exclusion list.
 - Consider deleting the raw ZIP and `conversations.json` once the markdown is in place. You can always re-export.
 
-See [`../security/04-pii-rules.md`](../security/04-pii-rules.md) and [`../security/06-everyday-good-practices.md`](../security/06-everyday-good-practices.md) for more.
+See [`../security/04-pii-rules.md`](../security/04-pii-rules.md) for more.
 
 ---
 
-<!-- obsidian-second-brain by Emanuel Walker - github.com/Emanuel-Walker/cyber-portfolio/tree/main/06-obsidian-second-brain -->
+<!-- obsidian-second-brain by Emanuel Walker - github.com/Emanuel-Walker/obsidian-second-brain -->
 
 _Part of the obsidian-second-brain template. All rights reserved, view only. See [LICENSE](https://github.com/Emanuel-Walker/obsidian-second-brain/blob/main/LICENSE)._
