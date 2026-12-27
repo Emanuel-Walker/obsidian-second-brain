@@ -39,7 +39,7 @@ Once the skill file exists and your charter points at the skills folder, the age
 - `person-note-create` - creates a new person note stub when a name appears
 - `document-to-md` - runs pandoc or whisper on a dropped file and routes the output
 
-See [Emanuel-Walker/cyber-portfolio/tree/main/05-ai-agent-skills](https://github.com/Emanuel-Walker/cyber-portfolio/tree/main/05-ai-agent-skills) for a reference set of agent skills you can adapt. Fork and strip what you do not need.
+See the `vault-agent/templates` folder in this repo for starter templates you can adapt.
 
 ---
 
