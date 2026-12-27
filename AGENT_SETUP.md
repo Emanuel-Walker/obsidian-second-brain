@@ -64,7 +64,7 @@ mkdir -p "00-Inbox" "01-Daily-Notes" "02-People" "03-Projects" "04-Areas" "05-Re
 
 ## Step 2b. Copy the starter templates
 
-The Templates setting points at 99-System/templates. That folder starts empty. The starter templates live in vault-agent/templates. Copy the ones below into 99-System/templates.
+The Templates setting points at 99-System/templates. The bootstrap script fills that folder with 8 templates. The starter templates live in vault-agent/templates. Copy the ones below into 99-System/templates.
 
 Always copy these two files:
 
