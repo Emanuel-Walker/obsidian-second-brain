@@ -70,6 +70,28 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 AGENT="${1:-generic}"
 
 cd "$ROOT"
+case "$AGENT" in
+  claude) CHARTER="CLAUDE.md" ;;
+  codex|generic|cursor) CHARTER="AGENTS.md" ;;
+  *) echo "Expected claude, codex, generic or cursor." >&2; exit 2 ;;
+esac
+
+src=vault-agent/templates
+notes=(book-notes.md brain-dump.md daily-note.md idea-incubator.md meeting-note.md person-note.md project-kickoff.md weekly-review.md)
+for note in "${notes[@]}" "$CHARTER.template"; do
+  if [ ! -s "$src/$note" ] || [ -L "$src/$note" ]; then
+    echo "Missing or invalid $src/$note. Extract a fresh copy of the project." >&2
+    exit 1
+  fi
+done
+
+for dir in 99-System 99-System/{templates,skills,companion}; do
+  if [ -L "$dir" ]; then
+    echo "Refusing to write through a symbolic link at $dir." >&2
+    exit 1
+  fi
+done
+set -C
 
 mkdir -p \
   00-Inbox \
@@ -80,33 +102,29 @@ mkdir -p \
   05-Resources \
   06-Archive \
   07-Attachments \
+  08-AI-History \
+  09-Dreams \
+  10-Study \
+  99-MOC \
   99-System/templates \
   99-System/skills \
-  99-System/companion
+  99-System/companion \
+  Legacy
 
-# Copy note templates only. Charter files (*.template) stay in vault-agent/templates.
-copied=0
-if [ -d vault-agent/templates ]; then
-  while IFS= read -r -d '' src; do
-    cp -f -- "$src" 99-System/templates/
-    copied=1
-  done < <(find vault-agent/templates -maxdepth 1 -type f -name '*.md' -print0)
-fi
+install_missing() {
+  if [ -L "$2" ] || { [ -e "$2" ] && [ ! -f "$2" ]; }; then
+    echo "Expected a regular file at $2." >&2
+    exit 1
+  fi
+  if [ ! -e "$2" ]; then
+    cat "$1" > "$2"
+  fi
+}
 
-case "$AGENT" in
-  claude)
-    [ -f CLAUDE.md ] || cp vault-agent/templates/CLAUDE.md.template CLAUDE.md
-    CHARTER="CLAUDE.md"
-    ;;
-  codex|generic|cursor)
-    [ -f AGENTS.md ] || cp vault-agent/templates/AGENTS.md.template AGENTS.md
-    CHARTER="AGENTS.md"
-    ;;
-  *)
-    echo "Usage: bash vault-agent/scripts/bootstrap-vault.sh {claude|codex|generic|cursor}" >&2
-    exit 2
-    ;;
-esac
+for note in "${notes[@]}"; do
+  install_missing "$src/$note" "99-System/templates/$note"
+done
+install_missing "$src/$CHARTER.template" "$CHARTER"
 
 if [ ! -f 99-System/skills/INDEX.md ]; then
   cat > 99-System/skills/INDEX.md <<'EOF'
@@ -121,7 +139,7 @@ Good first skills:
 - meeting-prep
 
 Reusable public skills:
-https://github.com/Emanuel-Walker/cyber-portfolio/tree/main/05-ai-agent-skills
+https://github.com/Emanuel-Walker/obsidian-second-brain/tree/main/vault-agent/templates
 EOF
 fi
 
@@ -136,19 +154,22 @@ lfm_credit_once || true
 
 echo
 echo "PASS: vault folders created."
-if [ "$copied" -eq 1 ]; then
-  echo "PASS: templates copied to 99-System/templates/."
-else
-  echo "FAIL: templates were not copied. Expected note templates in vault-agent/templates."
-fi
+echo "PASS: 8 note templates ready in 99-System/templates/. Existing files preserved."
 echo "PASS: companion context folder created."
 echo "PASS: Vault Agent charter ready at $CHARTER."
 echo
 echo "NEXT:"
 echo "1. Open $CHARTER."
 echo "2. Fill any placeholders you want to customize."
-echo "3. Open README.md for setup. The Vault Agent validation step is in vault-agent/README.md."
+echo "3. Open this folder as a vault in Obsidian and continue with Step 3 in README.md."
 
-if [ "$copied" -ne 1 ]; then
-  exit 1
-fi
+# ------------------------------------------------------------
+# Romans Road (Berean Standard Bible, public domain)
+# Romans 3:23 for all have sinned and fall short of the glory of God.
+# Romans 6:23 For the wages of sin is death, but the gift of God is eternal life in Christ Jesus our Lord.
+# Romans 5:8 But God proves His love for us in this: While we were still sinners, Christ died for us.
+# Romans 10:9 that if you confess with your mouth, "Jesus is Lord," and believe in your heart that God raised Him from the dead, you will be saved.
+#
+# A prayer you can pray
+# Lord Jesus, I know that I am a sinner, and I ask for your forgiveness. I believe you died for my sins and rose from the dead. Today, I turn from my sins and invite you to come into my heart and life. Today, I receive the Holy Spirit as my guide and I confess you as my Lord and Savior. Thank you for the gift of eternal life. In Jesus' name, amen.
+# ------------------------------------------------------------
